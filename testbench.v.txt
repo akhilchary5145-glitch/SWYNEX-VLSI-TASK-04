@@ -1,0 +1,95 @@
+
+`timescale 1ns/1ps
+
+module testbench;
+    reg reset, enable, input_a, input_b;
+    wire expected_output;
+    integer errors;
+
+    digital_controller dut (
+        .reset(reset),
+        .enable(enable),
+        .input_a(input_a),
+        .input_b(input_b),
+        .expected_output(expected_output)
+    );
+
+    initial begin
+        $dumpfile("task04_waveform.vcd");
+        $dumpvars(0, testbench);
+        errors = 0;
+
+        $display("case_id,expected,observed");
+
+        reset=0; enable=0; input_a=0; input_b=0; #10;
+        $display("T01,0,%b", expected_output);
+        if (expected_output !== 1'b0) errors=errors+1;
+
+        reset=0; enable=0; input_a=0; input_b=1; #10;
+        $display("T02,0,%b", expected_output);
+        if (expected_output !== 1'b0) errors=errors+1;
+
+        reset=0; enable=0; input_a=1; input_b=0; #10;
+        $display("T03,0,%b", expected_output);
+        if (expected_output !== 1'b0) errors=errors+1;
+
+        reset=0; enable=0; input_a=1; input_b=1; #10;
+        $display("T04,0,%b", expected_output);
+        if (expected_output !== 1'b0) errors=errors+1;
+
+        reset=0; enable=1; input_a=0; input_b=0; #10;
+        $display("T05,0,%b", expected_output);
+        if (expected_output !== 1'b0) errors=errors+1;
+
+        reset=0; enable=1; input_a=0; input_b=1; #10;
+        $display("T06,0,%b", expected_output);
+        if (expected_output !== 1'b0) errors=errors+1;
+
+        reset=0; enable=1; input_a=1; input_b=0; #10;
+        $display("T07,0,%b", expected_output);
+        if (expected_output !== 1'b0) errors=errors+1;
+
+        reset=0; enable=1; input_a=1; input_b=1; #10;
+        $display("T08,1,%b", expected_output);
+        if (expected_output !== 1'b1) errors=errors+1;
+
+        reset=1; enable=0; input_a=0; input_b=0; #10;
+        $display("T09,0,%b", expected_output);
+        if (expected_output !== 1'b0) errors=errors+1;
+
+        reset=1; enable=0; input_a=0; input_b=1; #10;
+        $display("T10,0,%b", expected_output);
+        if (expected_output !== 1'b0) errors=errors+1;
+
+        reset=1; enable=0; input_a=1; input_b=0; #10;
+        $display("T11,0,%b", expected_output);
+        if (expected_output !== 1'b0) errors=errors+1;
+
+        reset=1; enable=0; input_a=1; input_b=1; #10;
+        $display("T12,0,%b", expected_output);
+        if (expected_output !== 1'b0) errors=errors+1;
+
+        reset=1; enable=1; input_a=0; input_b=0; #10;
+        $display("T13,0,%b", expected_output);
+        if (expected_output !== 1'b0) errors=errors+1;
+
+        reset=1; enable=1; input_a=0; input_b=1; #10;
+        $display("T14,0,%b", expected_output);
+        if (expected_output !== 1'b0) errors=errors+1;
+
+        reset=1; enable=1; input_a=1; input_b=0; #10;
+        $display("T15,0,%b", expected_output);
+        if (expected_output !== 1'b0) errors=errors+1;
+
+        reset=1; enable=1; input_a=1; input_b=1; #10;
+        $display("T16,0,%b", expected_output);
+        if (expected_output !== 1'b0) errors=errors+1;
+
+        if (errors == 0)
+            $display("HDL_RESULT: PASS - all 16 supplied rows matched");
+        else
+            $display("HDL_RESULT: FAIL - %0d mismatch(es)", errors);
+
+        $finish;
+    end
+endmodule
